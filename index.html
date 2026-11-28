@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0C10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -92,26 +92,27 @@
     }
     .animate-modal { animation: fadeIn 0.16s ease-out; }
   </style>
+  <link rel="stylesheet" href="orbit.css" />
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col md:flex-row select-none sm:select-auto">
 
   <!-- ==================== DESKTOP SIDEBAR ==================== -->
-  <aside id="desktop-sidebar" class="hidden md:flex md:w-64 lg:w-68 flex-col bg-[#0E1017] border-r border-[#1E2230] h-full shrink-0">
+  <aside id="desktop-sidebar" class="hidden md:flex md:w-64 lg:w-68 flex-col bg-[var(--sidebar)] border-r border-[var(--line)] h-full shrink-0">
     <!-- Brand -->
-    <div class="px-4 py-4 flex items-center justify-between border-b border-[#1E2230]/70">
+    <div class="px-4 py-4 flex items-center justify-between border-b border-[var(--line)]">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <svg class="w-4 h-4 text-[var(--ink)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636" />
             <circle cx="12" cy="12" r="4" />
           </svg>
         </div>
         <div>
-          <div class="text-sm font-semibold text-white leading-tight">Orbit</div>
-          <div class="text-[11px] text-slate-400 leading-tight">Personal OS</div>
+          <div class="text-sm font-semibold text-[var(--ink)] leading-tight">Orbit</div>
+
         </div>
       </div>
-      <button onclick="openSyncModal()" title="Cloud Sync Settings" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1B1E2B] transition">
+      <button onclick="openSyncModal()" title="Sync and devices" class="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
         </svg>
@@ -120,56 +121,51 @@
 
     <!-- Primary Action -->
     <div class="p-3">
-      <button onclick="openCreateModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#161924] hover:bg-[#1D2130] border border-[#262B3D] text-slate-200 text-xs font-medium transition group">
+      <button onclick="openCreateModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--raised)] hover:bg-[var(--hover)] border border-[var(--line)] text-[var(--ink)] text-xs font-medium transition group">
         <span class="flex items-center gap-2">
-          <span class="text-indigo-400 font-bold text-sm">+</span> New Initiative
+          <span class="text-indigo-400 font-bold text-sm">+</span> Quick add
         </span>
-        <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-[#0E1017] text-slate-400 rounded border border-[#262B3D]">C</kbd>
+        <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-[var(--sidebar)] text-[var(--muted)] rounded border border-[var(--line)]">C</kbd>
       </button>
     </div>
 
     <!-- Navigation -->
     <nav class="flex-1 overflow-y-auto px-3 space-y-5">
-      <div>
-        <button onclick="setActiveSpace('all')" id="nav-all" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-            </svg>
-            All Initiatives
-          </span>
-          <span id="count-all" class="px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-[#1A1E2E] text-slate-300">0</span>
+      <div class="orbit-nav">
+        <button id="nav-today" onclick="openToday()" class="orbit-nav-link">
+          <span aria-hidden="true">◷</span><span>Today</span><span id="count-today" class="nav-count"></span>
+        </button>
+        <button onclick="setActiveSpace('all')" id="nav-all" class="orbit-nav-link">
+          <span aria-hidden="true">☷</span><span>All Initiatives</span><span id="count-all" class="nav-count"></span>
         </button>
       </div>
 
       <!-- Spaces List -->
       <div>
         <div class="px-2 mb-1.5 flex items-center justify-between">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Spaces</span>
-          <button onclick="openNewSpaceModal()" title="Add Space" class="p-1 rounded-md text-slate-400 hover:text-white hover:bg-[#1B1E2B] transition">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Spaces</span>
+          <button onclick="openNewSpaceModal()" title="Add Space" class="p-1 rounded-md text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
           </button>
         </div>
         <div id="sidebar-spaces-list" class="space-y-1"></div>
-        <button onclick="openNewSpaceModal()" class="mt-1.5 w-full flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs text-slate-500 hover:text-slate-300 hover:bg-[#161924] transition">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-          </svg>
-          New Space
-        </button>
+      </div>
+      <div id="saved-views-wrap" hidden>
+        <div class="orbit-nav-label">Saved views</div>
+        <div id="saved-views-list"></div>
       </div>
     </nav>
 
+    <button class="orbit-nav-link orbit-settings" onclick="openPreferences()"><span aria-hidden="true">⚙︎</span><span>Preferences</span></button>
     <!-- Bottom Cloud Sync Status -->
-    <div class="p-3 border-t border-[#1E2230] flex items-center justify-between gap-2">
-      <button onclick="openSyncModal()" id="sync-status-btn" class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl bg-[#141720] hover:bg-[#1B1F2C] border border-[#232838] text-xs font-medium transition truncate">
+    <div class="p-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
+      <button onclick="openSyncModal()" id="sync-status-btn" class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--raised)] hover:bg-[var(--hover)] border border-[var(--line)] text-xs font-medium transition truncate">
         <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
-        <span id="sync-label" class="text-slate-300 truncate">Local Only</span>
+        <span id="sync-label" class="text-[var(--muted)] truncate">Local Only</span>
       </button>
-      <button onclick="manualSyncNow()" title="Sync Now" class="p-2 rounded-xl bg-[#141720] hover:bg-[#1B1F2C] border border-[#232838] text-slate-400 hover:text-white transition">
+      <button onclick="manualSyncNow()" title="Sync Now" class="p-2 rounded-xl bg-[var(--raised)] hover:bg-[var(--hover)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] transition">
         <svg id="sync-refresh-icon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
@@ -178,42 +174,36 @@
   </aside>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 flex flex-col h-full overflow-hidden bg-[#0B0C10]">
+  <main class="flex-1 flex flex-col h-full overflow-hidden bg-[var(--canvas)]">
     <!-- Sticky Top Header with iOS Safe-Area Inset -->
-    <header class="header-safe-top px-4 md:px-6 pb-3 border-b border-[#1E2230] bg-[#0B0C10]/95 backdrop-blur flex flex-col gap-2.5 shrink-0 z-20">
+    <header id="workspace-header" class="header-safe-top px-4 md:px-6 pb-3 border-b border-[var(--line)] bg-[var(--canvas)] backdrop-blur flex flex-col gap-2.5 shrink-0 z-20">
       <div class="flex items-center justify-between gap-2 min-w-0">
         <!-- View Title & Count -->
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-6 h-6 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-            </svg>
-          </div>
-          <h1 id="workspace-title" class="text-[15px] sm:text-base md:text-lg font-semibold text-white truncate">All Initiatives</h1>
-          <span id="workspace-count" class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-[#161924] text-slate-400 border border-[#232838] shrink-0">0</span>
+          <h1 id="workspace-title" class="text-[15px] sm:text-base md:text-lg font-semibold text-[var(--ink)] truncate">All Initiatives</h1>
+          <span id="workspace-count" class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-[var(--raised)] text-[var(--muted)] border border-[var(--line)] shrink-0">0</span>
         </div>
 
         <!-- Right Controls -->
         <div class="flex items-center gap-2 shrink-0">
           <!-- Search (Desktop / Tablet) -->
           <div class="relative hidden sm:block w-52 lg:w-64">
-            <svg class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="search-input" type="text" placeholder="Search initiatives..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-11 py-1.5 text-xs bg-[#12141C] border border-[#1E2230] focus:border-indigo-500/60 focus:outline-none rounded-xl text-slate-200 placeholder-slate-500 transition" />
-            <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500 bg-[#181B26] px-1.5 py-0.5 rounded border border-[#242938]">⌘K</kbd>
+            <input id="search-input" type="text" placeholder="Search initiatives..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-11 py-1.5 text-xs bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)] placeholder-slate-500 transition" />
+            <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[var(--muted)] bg-[var(--raised)] px-1.5 py-0.5 rounded border border-[var(--line)]">⌘K</kbd>
           </div>
 
           <!-- Compact View Toggle -->
-          <div class="flex items-center bg-[#12141C] p-0.5 rounded-xl border border-[#1E2230] shrink-0">
-            <button onclick="setViewMode('list')" id="btn-view-list" title="List View" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#1E2232] text-white transition">
+          <div class="flex items-center bg-[var(--surface)] p-0.5 rounded-xl border border-[var(--line)] shrink-0">
+            <button onclick="setViewMode('list')" id="btn-view-list" title="List View" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--raised)] text-[var(--ink)] transition">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
               <span class="hidden sm:inline">List</span>
             </button>
-            <button onclick="setViewMode('board')" id="btn-view-board" title="Board View" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+            <button onclick="setViewMode('board')" id="btn-view-board" title="Board View" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="7" height="18" rx="1.5" />
                 <rect x="14" y="3" width="7" height="12" rx="1.5" />
@@ -230,25 +220,24 @@
         </div>
       </div>
 
-      <!-- Horizontal Scrollable Filter Row: Space Pills + Priority Dropdown -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pr-4 -mx-4 px-4 md:mx-0 md:px-0">
-        <div id="filter-space-pills" class="flex items-center gap-1.5 shrink-0"></div>
-
-        <select id="priority-filter" onchange="handlePriorityFilter(this.value)" class="ml-auto px-2.5 py-1 text-xs bg-[#12141C] border border-[#1E2230] rounded-full text-slate-300 focus:outline-none focus:border-indigo-500 shrink-0">
-          <option value="all">All Priorities</option>
-          <option value="Urgent">Urgent</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
+      <div class="orbit-toolbar">
+        <span id="workspace-context"></span>
+        <button type="button" id="edit-space" class="quiet-button" onclick="openNewSpaceModal(true)" hidden>Edit space</button>
+        <label class="sr-only" for="priority-filter">Priority</label>
+        <select id="priority-filter" class="quiet-button" onchange="handlePriorityFilter(this.value)">
+          <option value="all">Any priority</option>
+          <option value="Urgent">Urgent</option><option value="High">High</option>
+          <option value="Medium">Medium</option><option value="Low">Low</option>
         </select>
+        <button type="button" class="quiet-button" onclick="openPreferences()">View options</button>
       </div>
 
       <!-- Mobile Search Bar -->
       <div class="sm:hidden relative">
-        <svg class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
-        <input id="mobile-search-input" type="text" placeholder="Search initiatives & assignments..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-3 py-1.5 text-xs bg-[#12141C] border border-[#1E2230] focus:border-indigo-500/60 focus:outline-none rounded-xl text-slate-200 placeholder-slate-500" />
+        <input id="mobile-search-input" type="text" placeholder="Search initiatives & assignments..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-3 py-1.5 text-xs bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)] placeholder-slate-500" />
       </div>
     </header>
 
@@ -257,16 +246,16 @@
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION DOCK ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0E1017]/95 backdrop-blur border-t border-[#1E2230] dock-safe-bottom pt-1.5">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--sidebar)] backdrop-blur border-t border-[var(--line)] dock-safe-bottom pt-1.5">
     <div class="grid grid-cols-4 h-12 items-center">
-      <button onclick="setActiveSpace('all')" id="mob-nav-all" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-indigo-400">
+      <button onclick="openToday()" id="mob-nav-all" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-indigo-400">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="9" />
           <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
         </svg>
-        <span>All</span>
+        <span>Today</span>
       </button>
-      <button onclick="openMobileSpacesSheet()" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-400 hover:text-white">
+      <button onclick="openMobileSpacesSheet()" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--ink)]">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
         </svg>
@@ -279,12 +268,12 @@
           </svg>
         </div>
       </button>
-      <button onclick="openSyncModal()" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-400 hover:text-white">
+      <button onclick="openSyncModal()" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--ink)]">
         <div class="relative">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
           </svg>
-          <span id="mob-sync-dot" class="w-2 h-2 rounded-full bg-slate-500 absolute -top-0.5 -right-1 border border-[#0E1017]"></span>
+          <span id="mob-sync-dot" class="w-2 h-2 rounded-full bg-slate-500 absolute -top-0.5 -right-1 border border-[var(--line)]"></span>
         </div>
         <span id="mob-sync-label">Sync</span>
       </button>
@@ -293,19 +282,19 @@
 
   <!-- ==================== DETAIL SLIDE-OVER DRAWER ==================== -->
   <div id="detail-drawer-backdrop" onclick="closeDetailDrawer()" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden"></div>
-  <aside id="detail-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-[#11131B] border-l border-[#1E2230] shadow-2xl hidden flex-col animate-drawer">
+  <aside id="detail-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-[var(--surface)] border-l border-[var(--line)] shadow-2xl hidden flex-col animate-drawer">
     <div id="detail-drawer-content" class="flex-1 flex flex-col h-full overflow-hidden"></div>
   </aside>
 
   <!-- ==================== CREATE INITIATIVE / SUB-INITIATIVE MODAL ==================== -->
   <div id="create-modal" onclick="closeCreateModal()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4 modal-safe-top">
-    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-[#131620] border border-[#23283A] rounded-2xl shadow-2xl p-5 animate-modal">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-[var(--raised)] border border-[var(--line)] rounded-2xl shadow-2xl p-5 animate-modal">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 id="create-modal-title" class="text-sm font-semibold text-white">New Initiative</h2>
-          <p id="create-modal-subtitle" class="text-xs text-slate-400 mt-0.5 hidden"></p>
+          <h2 id="create-modal-title" class="text-sm font-semibold text-[var(--ink)]">New Initiative</h2>
+          <p id="create-modal-subtitle" class="text-xs text-[var(--muted)] mt-0.5 hidden"></p>
         </div>
-        <button onclick="closeCreateModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1D2130]">
+        <button onclick="closeCreateModal()" class="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -314,18 +303,18 @@
 
       <form onsubmit="submitCreateForm(event)" class="space-y-3.5">
         <div>
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">Title</label>
-          <input id="create-title" type="text" required placeholder="e.g., CS 162: Operating Systems or Problem Set 4" class="w-full px-3 py-2 text-sm bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-white placeholder-slate-500" />
+          <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Title</label>
+          <input id="create-title" type="text" required placeholder="What do you need to do?" aria-label="Title" class="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)] placeholder-slate-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <details id="create-options" class="orbit-disclosure"><summary id="create-summary">Details</summary><div class="grid grid-cols-2 gap-3">
           <div id="create-space-wrapper">
-            <label class="block text-[11px] font-medium text-slate-400 mb-1">Space</label>
-            <select id="create-space" class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200"></select>
+            <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Space</label>
+            <select id="create-space" class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)]"></select>
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-1">Status</label>
-            <select id="create-status" class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200">
+            <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Status</label>
+            <select id="create-status" class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)]">
               <option value="Backlog">Backlog</option>
               <option value="In Progress" selected>In Progress</option>
               <option value="Review">Review</option>
@@ -336,8 +325,8 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-1">Priority</label>
-            <select id="create-priority" class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200">
+            <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Priority</label>
+            <select id="create-priority" class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)]">
               <option value="Urgent">Urgent</option>
               <option value="High">High</option>
               <option value="Medium" selected>Medium</option>
@@ -345,18 +334,19 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-1">Due Date</label>
-            <input id="create-due" type="date" class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200" />
+            <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Due Date</label>
+            <input id="create-due" type="date" class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)]" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">Notes (Optional)</label>
-          <textarea id="create-notes" rows="2" placeholder="Links, Canvas details, deliverables..." class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200 placeholder-slate-500"></textarea>
+          <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Notes (Optional)</label>
+          <textarea id="create-notes" rows="2" placeholder="Links, Canvas details, deliverables..." class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)] placeholder-slate-500"></textarea>
         </div>
 
+        </details>
         <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeCreateModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-[#1C202E] transition">Cancel</button>
+          <button type="button" onclick="closeCreateModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/25 transition">Create</button>
         </div>
       </form>
@@ -365,19 +355,19 @@
 
   <!-- ==================== NEW SPACE MODAL ==================== -->
   <div id="space-modal" onclick="closeNewSpaceModal()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4 modal-safe-top">
-    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-[#131620] border border-[#23283A] rounded-2xl shadow-2xl p-5 animate-modal">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-[var(--raised)] border border-[var(--line)] rounded-2xl shadow-2xl p-5 animate-modal">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-semibold text-white">Create New Space</h2>
-        <button onclick="closeNewSpaceModal()" class="p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
+        <h2 id="space-heading" class="text-sm font-semibold text-[var(--ink)]">New space</h2>
+        <button onclick="closeNewSpaceModal()" class="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)]">✕</button>
       </div>
       <form onsubmit="submitNewSpace(event)" class="space-y-3.5">
         <div>
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">Space Name</label>
-          <input id="new-space-name" type="text" required placeholder="e.g., Research, Startup, Fitness" class="w-full px-3 py-2 text-sm bg-[#0D0F16] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-xl text-white" />
+          <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Space Name</label>
+          <input id="new-space-name" type="text" required placeholder="e.g., Research, Startup, Fitness" class="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)]" />
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">Accent Color</label>
-          <select id="new-space-color" class="w-full px-3 py-2 text-xs bg-[#0D0F16] border border-[#23283A] rounded-xl text-slate-200">
+          <label class="block text-[11px] font-medium text-[var(--muted)] mb-1">Accent Color</label>
+          <select id="new-space-color" class="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-xl text-[var(--ink)]">
             <option value="indigo">Indigo</option>
             <option value="blue">Blue</option>
             <option value="amber">Amber</option>
@@ -387,8 +377,8 @@
           </select>
         </div>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeNewSpaceModal()" class="px-3 py-1.5 rounded-xl text-xs text-slate-400 hover:text-white">Cancel</button>
-          <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Add Space</button>
+          <button type="button" onclick="closeNewSpaceModal()" class="px-3 py-1.5 rounded-xl text-xs text-[var(--muted)] hover:text-[var(--ink)]">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold" id="save-space">Add space</button>
         </div>
       </form>
     </div>
@@ -396,93 +386,77 @@
 
   <!-- ==================== MOBILE SPACES SHEET ==================== -->
   <div id="mobile-spaces-modal" onclick="closeMobileSpacesSheet()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end justify-center">
-    <div onclick="event.stopPropagation()" class="w-full bg-[#131620] border-t border-[#23283A] rounded-t-2xl p-5 sheet-safe-bottom space-y-3">
+    <div onclick="event.stopPropagation()" class="w-full bg-[var(--raised)] border-t border-[var(--line)] rounded-t-2xl p-5 sheet-safe-bottom space-y-3">
       <div class="flex items-center justify-between">
-        <span class="text-sm font-semibold text-white">Spaces</span>
+        <span class="text-sm font-semibold text-[var(--ink)]">Browse</span>
         <button onclick="openNewSpaceModal(); closeMobileSpacesSheet();" class="text-xs text-indigo-400 font-medium">+ New Space</button>
       </div>
+      <button class="orbit-nav-link" onclick="setActiveSpace('all'); closeMobileSpacesSheet()">All Initiatives</button>
+      <div id="mobile-saved-views"></div>
       <div id="mobile-spaces-list" class="space-y-1.5 max-h-[60vh] overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- ==================== CROSS-DEVICE CLOUD SYNC MODAL ==================== -->
-  <div id="sync-modal" onclick="closeSyncModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 modal-safe-top">
-    <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-[#13151E] border border-[#242838] rounded-2xl shadow-2xl p-5 max-h-[88vh] overflow-y-auto animate-modal">
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-          </svg>
-          <h2 class="text-sm font-semibold text-white">Cross-Device Cloud Sync (Free)</h2>
-        </div>
-        <button onclick="closeSyncModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2232]">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-400 mb-3.5 leading-relaxed">
-        Sync initiatives & sub-initiatives across your Mac, iPhone, and Instinct agent in real time. Leave blank to stay in Local Only mode.
-      </p>
-
-      <!-- SQL Setup Box -->
-      <div class="mb-4 p-3 rounded-xl bg-[#0C0E14] border border-[#1E2230]">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Step 1: Run Once in Supabase SQL Editor</span>
-          <button type="button" onclick="copySetupSQL()" id="copy-sql-btn" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#191D2B] hover:bg-[#22273A] border border-[#2A3045] text-[11px] font-medium text-slate-200 transition">
-            <span>Copy SQL</span>
-          </button>
-        </div>
-        <pre id="setup-sql-code" class="text-[11px] font-mono text-slate-300 overflow-x-auto leading-relaxed">create table if not exists orbit_workspaces (
-  id text primary key,
-  data jsonb not null,
-  updated_at timestamptz default now()
-);
-alter table orbit_workspaces enable row level security;
-create policy "Personal passkey sync" on orbit_workspaces for all using (true) with check (true);
-grant all on table orbit_workspaces to anon, authenticated;
-alter publication supabase_realtime add table orbit_workspaces;</pre>
-      </div>
-
-      <!-- Sync Credentials Form -->
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Supabase Project URL</label>
-          <input id="sync-url-input" type="url" placeholder="https://xyzcompany.supabase.co" class="w-full px-3 py-2 text-xs font-mono bg-[#0C0E14] border border-[#232838] focus:border-indigo-500 focus:outline-none rounded-xl text-white placeholder-slate-600" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Supabase Anon Public Key</label>
-          <input id="sync-key-input" type="password" placeholder="sb_publishable_... or eyJ..." class="w-full px-3 py-2 text-xs font-mono bg-[#0C0E14] border border-[#232838] focus:border-indigo-500 focus:outline-none rounded-xl text-white placeholder-slate-600" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Personal Sync Passphrase (Use same on Computer & iPhone)</label>
-          <input id="sync-pass-input" type="text" placeholder="e.g., velvet-canyon-orbit-8492" class="w-full px-3 py-2 text-xs font-mono bg-[#0C0E14] border border-[#232838] focus:border-indigo-500 focus:outline-none rounded-xl text-white placeholder-slate-600" />
-        </div>
-
-        <!-- Error Banner -->
-        <div id="sync-error-banner" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs"></div>
-
-        <!-- Manual Pull / Push Row -->
-        <div class="pt-1 flex items-center justify-between">
-          <span id="sync-modal-status" class="text-xs text-slate-400">Not connected</span>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="forcePull()" class="px-3 py-1.5 rounded-xl bg-[#181C28] hover:bg-[#222738] border border-[#282E42] text-xs font-medium text-slate-200 transition">Force Pull</button>
-            <button type="button" onclick="forcePush()" class="px-3 py-1.5 rounded-xl bg-[#181C28] hover:bg-[#222738] border border-[#282E42] text-xs font-medium text-slate-200 transition">Force Push</button>
-          </div>
-        </div>
-
-        <!-- Footer Buttons -->
-        <div class="pt-2 border-t border-[#1E2230] flex items-center justify-end gap-2">
-          <button type="button" onclick="closeSyncModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-[#1B1F2E] transition">Close</button>
-          <button type="button" onclick="saveAndConnectSync()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/25 transition">Save & Connect</button>
-        </div>
-      </div>
+  <dialog id="preferences" class="orbit-dialog" aria-labelledby="preferences-heading">
+    <header><h2 id="preferences-heading">Preferences</h2><button aria-label="Close preferences" onclick="this.closest('dialog').close()">×</button></header>
+    <div class="preferences-grid">
+      <label>Appearance<select id="pref-theme" onchange="changePreference('theme', this.value)"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Row spacing<select id="pref-density" onchange="changePreference('density', this.value)"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+      <label>Open Orbit to<select id="pref-home" onchange="changePreference('home', this.value)"><option value="today">Today</option><option value="all">All initiatives</option><option value="last">Last view</option></select></label>
+      <label>Quick add status<select id="pref-capture" onchange="changePreference('capture', this.value)"><option>Backlog</option><option>In Progress</option></select></label>
+      <label>Quick add space<select id="pref-captureSpace" onchange="changePreference('captureSpace', this.value)"></select></label>
     </div>
-  </div>
+    <section class="orbit-pane">
+      <h3>Saved views</h3>
+      <p>Save the current space, priority, search and layout for this device.</p>
+      <form class="orbit-inline" onsubmit="saveCurrentView(event)"><input id="view-name" aria-label="View name" maxlength="45" placeholder="View name" required /><button type="submit" class="orbit-action">Save view</button></form>
+      <div id="manage-views"></div>
+    </section>
+  </dialog>
+
+  <dialog id="sync-modal" class="orbit-dialog" aria-labelledby="sync-heading">
+    <header><h2 id="sync-heading">Sync and devices</h2><button aria-label="Close sync settings" onclick="closeSyncModal()">×</button></header>
+    <div id="sync-modal-status" role="status"></div>
+    <p id="sync-error-banner" class="hidden orbit-error" role="alert"></p>
+    <div id="sync-conflict" class="orbit-inline" hidden>
+      <button class="quiet-button" onclick="syncWorkspace('local')">Keep this device’s edits</button>
+      <button class="quiet-button" onclick="syncWorkspace('remote')">Keep cloud edits</button>
+    </div>
+    <div id="connected-controls" class="orbit-pane" hidden>
+      <h3>Connect another device</h3>
+      <p>Open Orbit on your phone, Mac or browser. Paste the connection key under Sync and devices. The key gives access to your workspace. Keep it private.</p>
+      <div class="orbit-inline"><button type="button" class="orbit-action" onclick="copyConnectionKey()">Copy connection key</button><button type="button" class="quiet-button" onclick="manualSyncNow()">Sync now</button></div>
+    </div>
+    <form id="pair-form" class="orbit-pane" onsubmit="connectWithKey(event)">
+      <h3>Connect to an existing workspace</h3>
+      <label for="pair-input">Connection key from a connected device</label>
+      <input id="pair-input" type="password" autocomplete="off" spellcheck="false" required placeholder="Paste your connection key" />
+      <button type="submit" class="orbit-action">Connect device</button>
+    </form>
+    <details id="advanced-sync" class="orbit-pane orbit-disclosure">
+      <summary>Supabase setup</summary>
+      <p>Connect manually to an already configured Supabase workspace.</p>
+      <form class="orbit-stack" onsubmit="saveAndConnectSync(event)">
+        <label>Supabase project URL<input id="sync-url-input" type="url" placeholder="https://project.supabase.co" required /></label>
+        <label>Supabase publishable key<input id="sync-key-input" type="password" autocomplete="off" required /></label>
+        <label>Workspace passphrase<input id="sync-pass-input" type="password" autocomplete="off" required /></label>
+        <button type="submit" class="orbit-action">Save and connect</button>
+      </form>
+    </details>
+    <details class="orbit-pane orbit-disclosure">
+      <summary>Workspace backup</summary>
+      <p>Download the initiatives and notes on this device as a JSON file.</p>
+      <button class="quiet-button" onclick="downloadWorkspace(state.data, 'orbit-workspace')">Download backup</button>
+      <button id="previous-workspace" class="quiet-button" onclick="downloadPreviousWorkspace()" hidden>Download previous local copy</button>
+      <button id="conflict-backup" class="quiet-button" onclick="downloadPreviousWorkspace(true)" hidden>Download other version from last conflict</button>
+    </details>
+  </dialog>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 z-50 px-3.5 py-2 rounded-xl bg-[#1A1E2E] border border-[#2C334D] text-xs font-medium text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" role="status" class="fixed bottom-20 md:bottom-5 right-4 z-50 px-3.5 py-2 rounded-xl bg-[var(--raised)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script src="workspace-sync.js"></script>
   <script>
     // ---------- STATE & CONSTANTS ----------
     const STORAGE_KEY = 'orbit_personal_os_v2';
@@ -588,9 +562,14 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       updatedAt: Date.now()
     };
 
+    const preferencesKey = 'orbit_preferences_v1';
+    const preferenceDefaults = { theme: 'system', density: 'comfortable', home: 'today', capture: 'Backlog', captureSpace: '', views: [], last: null };
+    const preferences = Object.assign({}, preferenceDefaults, readStored(preferencesKey));
     let state = {
       data: loadLocalData(),
       activeSpace: 'all',
+      today: false,
+      selectedView: null,
       viewMode: 'list',
       searchQuery: '',
       priorityFilter: 'all',
@@ -599,7 +578,6 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       createParentId: null,
     };
 
-    let supabaseClient = null;
     let realtimeChannel = null;
     let syncTimer = null;
     let syncStatus = 'local';
@@ -607,7 +585,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
     function offsetDate(days) {
       const d = new Date();
       d.setDate(d.getDate() + days);
-      return d.toISOString().split('T')[0];
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
     function loadLocalData() {
@@ -624,15 +602,26 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function saveData(shouldPush = true) {
+    function renderAfterSync() {
+      renderSidebarAndPills();
+      renderWorkspace();
+      if (state.selectedItem && !document.getElementById('detail-drawer').contains(document.activeElement)) renderDetailDrawer();
+    }
+
+    function saveData(shouldPush = true, redrawDrawer = true) {
       state.data.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
       } catch (e) { console.error(e); }
-      renderAll();
-      if (shouldPush && supabaseClient) {
+      if (redrawDrawer) renderAll();
+      else {
+        renderSidebarAndPills();
+        renderWorkspace();
+      }
+      if (shouldPush && connection) {
         clearTimeout(syncTimer);
-        syncTimer = setTimeout(() => pushToSupabase(), 600);
+        if (!syncConflict) setSyncUI('syncing');
+        syncTimer = setTimeout(() => syncWorkspace(), 300);
       }
     }
 
@@ -646,7 +635,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
     }
 
     function getSpaceObj(spaceId) {
-      return state.data.spaces.find(s => s.id === spaceId || s.name === spaceId) || { id: spaceId, name: spaceId, color: 'indigo', prefix: 'ORB' };
+      return (state.data.spaces.find(s => s.id === spaceId) || state.data.spaces.find(s => s.name === spaceId)) || { id: spaceId, name: spaceId, color: 'indigo', prefix: 'ORB' };
     }
 
     function generateCode(spaceId, parentCode = null, subCount = 0) {
@@ -671,10 +660,10 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const diffDays = Math.round((due - today) / 86400000);
       const label = due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
-      let cls = 'text-slate-400';
+      let cls = 'text-[var(--muted)]';
       if (!isDone) {
-        if (diffDays < 0) cls = 'text-rose-400 font-medium';
-        else if (diffDays <= 3) cls = 'text-amber-400 font-medium';
+        if (diffDays < 0) cls = 'due-overdue font-medium';
+        else if (diffDays <= 3) cls = 'due-soon font-medium';
       }
       return `<span class="inline-flex items-center gap-1 text-[11px] ${cls} shrink-0">
         <svg class="w-3 h-3 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -693,7 +682,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       }
       const colors = { High: 'bg-amber-400', Medium: 'bg-indigo-400', Low: 'bg-slate-400' };
       const activeCol = colors[priority] || 'bg-indigo-400';
-      return `<span title="${priority} Priority" class="inline-flex items-end gap-[2px] h-3.5 w-4 justify-center shrink-0">
+      return `<span title="${escapeHtml(priority)} Priority" class="inline-flex items-end gap-[2px] h-3.5 w-4 justify-center shrink-0">
         <span class="w-[2.5px] h-1.5 rounded-xs ${lvl >= 1 ? activeCol : 'bg-slate-700'}"></span>
         <span class="w-[2.5px] h-2.5 rounded-xs ${lvl >= 2 ? activeCol : 'bg-slate-700'}"></span>
         <span class="w-[2.5px] h-3.5 rounded-xs ${lvl >= 3 ? activeCol : 'bg-slate-700'}"></span>
@@ -719,7 +708,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
           <circle cx="12" cy="12" r="3.5" fill="currentColor" />
         </svg>`;
       }
-      return `<svg class="${size} text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      return `<svg class="${size} text-[var(--muted)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
       </svg>`;
     }
@@ -731,7 +720,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const c = 2 * Math.PI * r;
       const offset = c - (pct / 100) * c;
       const stroke = done === total ? '#34D399' : '#6366F1';
-      return `<span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 shrink-0" title="${done} of ${total} sub-initiatives completed">
+      return `<span class="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--muted)] shrink-0" title="${done} of ${total} sub-initiatives completed">
         <svg class="w-3.5 h-3.5 -rotate-90" viewBox="0 0 16 16">
           <circle cx="8" cy="8" r="${r}" fill="none" stroke="#252A3C" stroke-width="2" />
           <circle cx="8" cy="8" r="${r}" fill="none" stroke="${stroke}" stroke-width="2" stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round" />
@@ -783,26 +772,24 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const total = state.data.initiatives.length;
       document.getElementById('count-all').textContent = total;
 
-      // Active state for "All Initiatives"
-      const navAll = document.getElementById('nav-all');
-      if (state.activeSpace === 'all') {
-        navAll.className = 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition bg-indigo-500/15 text-indigo-300 border border-indigo-500/25';
-      } else {
-        navAll.className = 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition text-slate-400 hover:text-white hover:bg-[#161924] border border-transparent';
-      }
+      document.getElementById('nav-all').toggleAttribute('data-active', !state.today && state.activeSpace === 'all' && !state.selectedView);
+      document.getElementById('nav-today').toggleAttribute('data-active', state.today && !state.selectedView);
+      document.getElementById('count-today').textContent = todayItems().length;
+      document.getElementById('mob-nav-all').toggleAttribute('data-active', state.today);
+      renderSavedViews();
 
       // Desktop sidebar spaces
       const sidebarList = document.getElementById('sidebar-spaces-list');
       sidebarList.innerHTML = state.data.spaces.map(sp => {
         const count = state.data.initiatives.filter(i => i.space === sp.id).length;
         const c = SPACE_COLORS[sp.color] || SPACE_COLORS.indigo;
-        const active = state.activeSpace === sp.id;
-        return `<button onclick="setActiveSpace('${escapeHtml(sp.id)}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${active ? 'bg-[#191D2B] text-white border border-[#282E42]' : 'text-slate-400 hover:text-white hover:bg-[#151822] border border-transparent'}">
+        const active = state.activeSpace === sp.id && !state.selectedView;
+        return `<button onclick="setActiveSpace(this.dataset.space)" data-space="${escapeHtml(sp.id)}" ${active ? 'aria-current="page"' : ''} class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${active ? 'bg-[var(--raised)] text-[var(--ink)] border border-[var(--line)]' : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] border border-transparent'}">
           <span class="flex items-center gap-2.5 truncate">
             <span class="w-2 h-2 rounded-full ${c.dot} shrink-0"></span>
             <span class="truncate">${escapeHtml(sp.name)}</span>
           </span>
-          <span class="text-[11px] font-mono text-slate-500">${count}</span>
+          <span class="text-[11px] font-mono text-[var(--muted)]">${count}</span>
         </button>`;
       }).join('');
 
@@ -811,44 +798,30 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       mobList.innerHTML = state.data.spaces.map(sp => {
         const count = state.data.initiatives.filter(i => i.space === sp.id).length;
         const c = SPACE_COLORS[sp.color] || SPACE_COLORS.indigo;
-        return `<button onclick="setActiveSpace('${escapeHtml(sp.id)}'); closeMobileSpacesSheet();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0D0F16] border border-[#1E2230] text-xs font-medium text-slate-200">
+        return `<button onclick="setActiveSpace(this.dataset.space); closeMobileSpacesSheet();" data-space="${escapeHtml(sp.id)}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--line)] text-xs font-medium text-[var(--ink)]">
           <span class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full ${c.dot}"></span>
             <span>${escapeHtml(sp.name)}</span>
           </span>
-          <span class="font-mono text-slate-400">${count}</span>
+          <span class="font-mono text-[var(--muted)]">${count}</span>
         </button>`;
       }).join('');
 
-      // Top bar quick filter pills
-      const pills = document.getElementById('filter-space-pills');
-      const allBtn = `<button onclick="setActiveSpace('all')" class="px-3 py-1 rounded-full text-xs font-medium transition ${state.activeSpace === 'all' ? 'bg-white text-[#0B0C10] font-semibold' : 'bg-[#131620] text-slate-400 hover:text-white border border-[#1E2230]'}">All</button>`;
-      const spaceBtns = state.data.spaces.map(sp => {
-        const c = SPACE_COLORS[sp.color] || SPACE_COLORS.indigo;
-        const active = state.activeSpace === sp.id;
-        return `<button onclick="setActiveSpace('${escapeHtml(sp.id)}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition ${active ? 'bg-[#22273A] text-white border border-indigo-500/40' : 'bg-[#131620] text-slate-400 hover:text-white border border-[#1E2230]'}">
-          <span class="w-1.5 h-1.5 rounded-full ${c.dot}"></span>
-          <span>${escapeHtml(sp.name)}</span>
-        </button>`;
-      }).join('');
-      pills.innerHTML = allBtn + spaceBtns;
-
-      // Update header title
-      const titleEl = document.getElementById('workspace-title');
-      if (state.activeSpace === 'all') {
-        titleEl.textContent = 'All Initiatives';
-      } else {
-        const sp = getSpaceObj(state.activeSpace);
-        titleEl.textContent = sp.name;
-      }
+      const title = document.getElementById('workspace-title');
+      title.textContent = state.selectedView?.name || (state.today ? 'Today' : state.activeSpace === 'all' ? 'All Initiatives' : getSpaceObj(state.activeSpace).name);
+      document.getElementById('workspace-context').textContent = state.today ? 'Due today and overdue' : state.activeSpace === 'all' ? 'Workspace' : 'Space';
+      document.getElementById('edit-space').hidden = state.activeSpace === 'all';
     }
 
     function renderWorkspace() {
-      const items = getFilteredInitiatives();
+      const items = state.today ? todayItems() : getFilteredInitiatives();
       document.getElementById('workspace-count').textContent = items.length;
       const container = document.getElementById('workspace-content');
 
-      if (state.viewMode === 'board') {
+      document.getElementById('btn-view-board').parentElement.hidden = state.today;
+      if (state.today) {
+        renderToday(container, items);
+      } else if (state.viewMode === 'board') {
         renderBoardView(container, items);
       } else {
         renderListView(container, items);
@@ -857,9 +830,9 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
     function renderListView(container, items) {
       if (items.length === 0) {
-        container.innerHTML = `<div class="h-64 flex flex-col items-center justify-center text-center border border-dashed border-[#1E2230] rounded-2xl p-6">
-          <p class="text-sm font-medium text-slate-300">No initiatives match your filter</p>
-          <p class="text-xs text-slate-500 mt-1 mb-4">Create a class, project, or task to start tracking.</p>
+        container.innerHTML = `<div class="h-64 flex flex-col items-center justify-center text-center border border-dashed border-[var(--line)] rounded-2xl p-6">
+          <p class="text-sm font-medium text-[var(--muted)]">No initiatives match your filter</p>
+          <p class="text-xs text-[var(--muted)] mt-1 mb-4">Create a class, project, or task to start tracking.</p>
           <button onclick="openCreateModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">+ New Initiative</button>
         </div>`;
         return;
@@ -867,19 +840,19 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
       const html = STATUSES.map(status => {
         const groupItems = items.filter(i => i.status === status);
-        if (groupItems.length === 0 && status === 'Done' && state.searchQuery === '') return '';
+
         const collapsed = !!state.collapsedGroups[status];
 
-        return `<section class="mb-4 sm:mb-5 rounded-2xl bg-[#101219] border border-[#1C202E] overflow-hidden">
+        return `<section class="mb-4 sm:mb-5 orbit-list-group overflow-hidden">
           <!-- Group Header -->
-          <div class="px-3.5 py-2.5 bg-[#131620] border-b border-[#1C202E] flex items-center justify-between">
-            <button onclick="toggleGroupCollapse('${status}')" class="flex items-center gap-2 text-xs font-semibold text-slate-200 hover:text-white">
-              <span class="text-slate-500 text-[10px] w-3">${collapsed ? '▸' : '▾'}</span>
+          <div class="orbit-group-header px-3.5 py-2 bg-[var(--raised)] border-b border-[var(--line)] flex items-center justify-between">
+            <button onclick="toggleGroupCollapse('${status}')" class="flex items-center gap-2 text-xs font-semibold text-[var(--ink)] hover:text-[var(--ink)]">
+              <span class="text-[var(--muted)] text-[10px] w-3">${collapsed ? '▸' : '▾'}</span>
               ${renderStatusIcon(status, 'w-3.5 h-3.5')}
               <span>${status}</span>
-              <span class="text-[11px] font-mono text-slate-500 ml-0.5">${groupItems.length}</span>
+              <span class="text-[11px] font-mono text-[var(--muted)] ml-0.5">${groupItems.length}</span>
             </button>
-            <button onclick="openCreateModal(null, '${status}')" title="Add to ${status}" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2232] transition">
+            <button onclick="openCreateModal(null, '${status}')" title="Add to ${status}" class="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
@@ -887,8 +860,8 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
           </div>
 
           <!-- Group Rows -->
-          ${collapsed ? '' : `<div class="divide-y divide-[#191D2A]">
-            ${groupItems.length === 0 ? `<div class="px-4 py-3 text-xs text-slate-600">No initiatives in ${status}</div>` : groupItems.map(item => renderParentRow(item)).join('')}
+          ${collapsed ? '' : `<div class="divide-y divide-[var(--line)]">
+            ${groupItems.length === 0 ? `<div class="px-4 py-3 text-xs text-[var(--muted)]">No initiatives in ${status}</div>` : groupItems.map(item => renderParentRow(item)).join('')}
           </div>`}
         </section>`;
       }).join('');
@@ -905,21 +878,21 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const spColor = SPACE_COLORS[sp.color] || SPACE_COLORS.indigo;
       const isDone = item.status === 'Done';
 
-      const subRowsHtml = isExpanded ? `<div class="bg-[#0D0F15] border-t border-[#181C28] pl-6 sm:pl-11 pr-2.5 sm:pr-3 py-1.5 space-y-1">
+      const subRowsHtml = isExpanded ? `<div class="bg-[var(--canvas)] border-t border-[var(--line)] pl-6 sm:pl-11 pr-2.5 sm:pr-3 py-1.5 space-y-1">
         ${subs.map(sub => {
           const subDone = sub.status === 'Done';
-          return `<div onclick="openDetailDrawer('${item.id}', '${sub.id}')" class="group/sub flex items-center justify-between gap-2 px-2 sm:px-2.5 py-1.5 rounded-xl hover:bg-[#151924] cursor-pointer transition border border-transparent hover:border-[#22273A]">
+          return `<div onclick="openDetailDrawer(${escapeHtml(JSON.stringify(item.id))}, ${escapeHtml(JSON.stringify(sub.id))})" class="group/sub flex items-center justify-between gap-2 px-2 sm:px-2.5 py-1.5 rounded-xl hover:bg-[var(--hover)] cursor-pointer transition border border-transparent hover:border-[var(--line)]">
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <span class="text-slate-600 text-xs font-mono select-none shrink-0">└</span>
-              <button onclick="event.stopPropagation(); toggleSubStatus('${item.id}', '${sub.id}')" title="Cycle Status" class="hover:scale-110 transition shrink-0">
+              <span class="text-[var(--muted)] text-xs font-mono select-none shrink-0">└</span>
+              <button onclick="event.stopPropagation(); toggleSubStatus(${escapeHtml(JSON.stringify(item.id))}, ${escapeHtml(JSON.stringify(sub.id))})" title="Cycle Status" class="hover:scale-110 transition shrink-0">
                 ${renderStatusIcon(sub.status, 'w-3.5 h-3.5')}
               </button>
               ${renderPriorityIcon(sub.priority)}
-              <span class="text-xs truncate ${subDone ? 'line-through text-slate-500' : 'text-slate-200 font-medium'}">${escapeHtml(sub.title)}</span>
+              <button type="button" class="text-left text-xs truncate ${subDone ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)] font-medium'}">${escapeHtml(sub.title)}</button>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               ${formatDueBadge(sub.dueDate, subDone)}
-              <button onclick="event.stopPropagation(); deleteSubInitiative('${item.id}', '${sub.id}')" title="Delete sub-initiative" class="hidden sm:inline-flex opacity-0 group-hover/sub:opacity-100 p-1 rounded text-slate-500 hover:text-rose-400 transition">
+              <button onclick="event.stopPropagation(); deleteSubInitiative(${escapeHtml(JSON.stringify(item.id))}, ${escapeHtml(JSON.stringify(sub.id))})" title="Delete sub-initiative" class="hidden sm:inline-flex opacity-0 group-hover/sub:opacity-100 p-1 rounded text-[var(--muted)] hover:text-rose-400 transition">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -930,29 +903,29 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       </div>` : '';
 
       return `<div class="group/row">
-        <div onclick="openDetailDrawer('${item.id}')" class="px-3 sm:px-3.5 py-2.5 hover:bg-[#151823] cursor-pointer transition flex items-center justify-between gap-2">
+        <div onclick="openDetailDrawer(${escapeHtml(JSON.stringify(item.id))})" class="orbit-row px-3 sm:px-3.5 py-2.5 hover:bg-[var(--hover)] cursor-pointer transition flex items-center justify-between gap-2">
           <!-- Left side -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-            <button onclick="event.stopPropagation(); toggleExpandInitiative('${item.id}')" class="w-5 h-5 flex items-center justify-center rounded hover:bg-[#22273A] text-slate-400 text-[11px] shrink-0 ${hasSubs ? 'visible' : 'opacity-30'}">
+            <button onclick="event.stopPropagation(); toggleExpandInitiative(${escapeHtml(JSON.stringify(item.id))})" class="w-5 h-5 flex items-center justify-center rounded hover:bg-[var(--hover)] text-[var(--muted)] text-[11px] shrink-0 ${hasSubs ? 'visible' : 'opacity-30'}">
               ${hasSubs ? (isExpanded ? '▾' : '▸') : '•'}
             </button>
 
             ${renderPriorityIcon(item.priority)}
 
-            <button onclick="event.stopPropagation(); toggleInitiativeStatus('${item.id}')" title="Cycle Status" class="hover:scale-110 transition shrink-0">
+            <button onclick="event.stopPropagation(); toggleInitiativeStatus(${escapeHtml(JSON.stringify(item.id))})" title="Cycle Status" class="hover:scale-110 transition shrink-0">
               ${renderStatusIcon(item.status)}
             </button>
 
-            <span class="hidden sm:inline text-[11px] font-mono text-slate-500 shrink-0">${escapeHtml(item.code)}</span>
+            <span class="hidden sm:inline text-[11px] font-mono text-[var(--muted)] shrink-0">${escapeHtml(item.code)}</span>
 
-            <span class="text-xs sm:text-[13px] truncate ${isDone ? 'line-through text-slate-500' : 'text-slate-100 font-medium'}">
+            <button type="button" class="text-left text-xs sm:text-[13px] truncate ${isDone ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)] font-medium'}">
               ${escapeHtml(item.title)}
-            </span>
+            </button>
           </div>
 
           <!-- Right metadata & + Sub button -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <button onclick="event.stopPropagation(); openCreateModal('${item.id}')" title="Add Sub-initiative" class="md:opacity-0 md:group-hover/row:opacity-100 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-[11px] font-medium text-indigo-300 transition shrink-0">
+            <button onclick="event.stopPropagation(); openCreateModal(${escapeHtml(JSON.stringify(item.id))})" title="Add Sub-initiative" class="md:opacity-0 md:group-hover/row:opacity-100 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-[11px] font-medium text-indigo-300 transition shrink-0">
               <span>+ Sub</span>
             </button>
 
@@ -976,14 +949,14 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
         ${BOARD_STATUSES.map(status => {
           const colItems = items.filter(i => i.status === status);
-          return `<div class="rounded-2xl bg-[#101219] border border-[#1C202E] p-3 flex flex-col gap-2.5">
+          return `<div class="rounded-2xl bg-[var(--surface)] border border-[var(--line)] p-3 flex flex-col gap-2.5">
             <div class="flex items-center justify-between px-1">
-              <div class="flex items-center gap-2 text-xs font-semibold text-slate-200">
+              <div class="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
                 ${renderStatusIcon(status, 'w-3.5 h-3.5')}
                 <span>${status}</span>
-                <span class="font-mono text-[11px] text-slate-500">${colItems.length}</span>
+                <span class="font-mono text-[11px] text-[var(--muted)]">${colItems.length}</span>
               </div>
-              <button onclick="openCreateModal(null, '${status}')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2232]">+</button>
+              <button onclick="openCreateModal(null, '${status}')" class="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]">+</button>
             </div>
 
             <div class="space-y-2.5">
@@ -992,22 +965,22 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
                 const spColor = SPACE_COLORS[sp.color] || SPACE_COLORS.indigo;
                 const subs = sortSubInitiatives(item.subInitiatives || []);
                 const doneSubs = subs.filter(s => s.status === 'Done').length;
-                return `<div onclick="openDetailDrawer('${item.id}')" class="p-3 rounded-xl bg-[#151823] hover:bg-[#191D2B] border border-[#22273A] cursor-pointer transition space-y-2.5">
+                return `<div onclick="openDetailDrawer(${escapeHtml(JSON.stringify(item.id))})" class="p-3 rounded-xl bg-[var(--raised)] hover:bg-[var(--hover)] border border-[var(--line)] cursor-pointer transition space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-mono text-slate-500">${escapeHtml(item.code)}</span>
+                    <span class="text-[10px] font-mono text-[var(--muted)]">${escapeHtml(item.code)}</span>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-medium ${spColor.pill}">
                       <span class="w-1.5 h-1.5 rounded-full ${spColor.dot}"></span>
                       ${escapeHtml(sp.name)}
                     </span>
                   </div>
-                  <div class="text-xs font-semibold text-slate-100 leading-snug">${escapeHtml(item.title)}</div>
+                  <button type="button" class="text-left text-xs font-semibold text-[var(--ink)] leading-snug">${escapeHtml(item.title)}</button>
 
-                  ${subs.length > 0 ? `<div class="pt-1.5 border-t border-[#202536] space-y-1">
-                    ${subs.slice(0, 3).map(s => `<div class="flex items-center gap-1.5 text-[11px] ${s.status === 'Done' ? 'line-through text-slate-500' : 'text-slate-300'}">
+                  ${subs.length > 0 ? `<div class="pt-1.5 border-t border-[var(--line)] space-y-1">
+                    ${subs.slice(0, 3).map(s => `<div class="flex items-center gap-1.5 text-[11px] ${s.status === 'Done' ? 'line-through text-[var(--muted)]' : 'text-[var(--muted)]'}">
                       ${renderStatusIcon(s.status, 'w-3 h-3')}
                       <span class="truncate">${escapeHtml(s.title)}</span>
                     </div>`).join('')}
-                    ${subs.length > 3 ? `<div class="text-[10px] text-slate-500 pl-4">+${subs.length - 3} more</div>` : ''}
+                    ${subs.length > 3 ? `<div class="text-[10px] text-[var(--muted)] pl-4">+${subs.length - 3} more</div>` : ''}
                   </div>` : ''}
 
                   <div class="pt-1 flex items-center justify-between">
@@ -1016,7 +989,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
                       ${renderProgressRing(doneSubs, subs.length)}
                       ${formatDueBadge(item.dueDate, item.status === 'Done')}
                     </div>
-                    <button onclick="event.stopPropagation(); openCreateModal('${item.id}')" class="px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 text-[10px] font-medium text-indigo-300">+ Sub</button>
+                    <button onclick="event.stopPropagation(); openCreateModal(${escapeHtml(JSON.stringify(item.id))})" class="px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 text-[10px] font-medium text-indigo-300">+ Sub</button>
                   </div>
                 </div>`;
               }).join('')}
@@ -1057,18 +1030,18 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
       container.innerHTML = `
         <!-- Drawer Header with iOS Safe-Area Top -->
-        <div class="header-safe-top px-5 pb-3.5 border-b border-[#1E2230] flex items-center justify-between gap-2 shrink-0">
+        <div class="header-safe-top px-5 pb-3.5 border-b border-[var(--line)] flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
-            ${subId ? `<button onclick="openDetailDrawer('${parent.id}')" class="text-xs text-indigo-400 hover:underline truncate">← ${escapeHtml(parent.title)}</button>` : `<span class="text-xs font-mono text-slate-400">${escapeHtml(parent.code)}</span>`}
+            ${subId ? `<button onclick="openDetailDrawer(${escapeHtml(JSON.stringify(parent.id))})" class="text-xs text-indigo-400 hover:underline truncate">← ${escapeHtml(parent.title)}</button>` : `<span class="text-xs font-mono text-[var(--muted)]">${escapeHtml(parent.code)}</span>`}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            ${subId ? `<button onclick="promoteSubToTopLevel('${parent.id}', '${subId}')" title="Promote to top-level initiative" class="px-2.5 py-1 rounded-lg bg-[#191D2B] hover:bg-[#23283B] text-[11px] text-slate-300">Promote</button>` : ''}
-            <button onclick="deleteCurrentItem()" title="Delete" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+            ${subId ? `<button onclick="promoteSubToTopLevel(${escapeHtml(JSON.stringify(parent.id))}, ${escapeHtml(JSON.stringify(subId))})" title="Promote to top-level initiative" class="px-2.5 py-1 rounded-lg bg-[var(--raised)] hover:bg-[var(--hover)] text-[11px] text-[var(--muted)]">Promote</button>` : ''}
+            <button onclick="deleteCurrentItem()" title="Delete" class="p-1.5 rounded-lg text-[var(--muted)] hover:text-rose-400 hover:bg-rose-500/10 transition">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </button>
-            <button onclick="closeDetailDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2230]">✕</button>
+            <button onclick="closeDetailDrawer()" class="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]">✕</button>
           </div>
         </div>
 
@@ -1076,60 +1049,60 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
         <div class="flex-1 overflow-y-auto p-5 space-y-5 sheet-safe-bottom">
           <!-- Title -->
           <div>
-            <input type="text" value="${escapeHtml(target.title)}" onchange="updateSelectedField('title', this.value)" class="w-full text-base font-semibold bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none text-white pb-1" />
+            <input type="text" value="${escapeHtml(target.title)}" onchange="updateSelectedField('title', this.value)" class="w-full text-base font-semibold bg-transparent border-b border-transparent focus:border-[var(--accent)] focus:outline-none text-[var(--ink)] pb-1" />
           </div>
 
           <!-- Properties Grid -->
-          <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#0D0F16] border border-[#1E2230]">
+          <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[var(--canvas)] border border-[var(--line)]">
             ${!subId ? `<div>
-              <label class="block text-[10px] uppercase tracking-wider text-slate-500 mb-1">Space</label>
-              <select onchange="updateSelectedField('space', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[#151823] border border-[#23283A] rounded-lg text-slate-200">
+              <label class="block text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">Space</label>
+              <select onchange="updateSelectedField('space', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--ink)]">
                 ${state.data.spaces.map(sp => `<option value="${escapeHtml(sp.id)}" ${parent.space === sp.id ? 'selected' : ''}>${escapeHtml(sp.name)}</option>`).join('')}
               </select>
             </div>` : ''}
 
             <div>
-              <label class="block text-[10px] uppercase tracking-wider text-slate-500 mb-1">Status</label>
-              <select onchange="updateSelectedField('status', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[#151823] border border-[#23283A] rounded-lg text-slate-200">
+              <label class="block text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">Status</label>
+              <select onchange="updateSelectedField('status', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--ink)]">
                 ${BOARD_STATUSES.map(st => `<option value="${st}" ${target.status === st ? 'selected' : ''}>${st}</option>`).join('')}
               </select>
             </div>
 
             <div>
-              <label class="block text-[10px] uppercase tracking-wider text-slate-500 mb-1">Priority</label>
-              <select onchange="updateSelectedField('priority', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[#151823] border border-[#23283A] rounded-lg text-slate-200">
+              <label class="block text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">Priority</label>
+              <select onchange="updateSelectedField('priority', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--ink)]">
                 ${PRIORITIES.map(pr => `<option value="${pr}" ${target.priority === pr ? 'selected' : ''}>${pr}</option>`).join('')}
               </select>
             </div>
 
             <div>
-              <label class="block text-[10px] uppercase tracking-wider text-slate-500 mb-1">Due Date</label>
-              <input type="date" value="${target.dueDate || ''}" onchange="updateSelectedField('dueDate', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[#151823] border border-[#23283A] rounded-lg text-slate-200" />
+              <label class="block text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">Due Date</label>
+              <input type="date" value="${escapeHtml(target.dueDate || '')}" onchange="updateSelectedField('dueDate', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--ink)]" />
             </div>
           </div>
 
           <!-- Notes -->
           <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Notes</label>
-            <textarea rows="3" placeholder="Add syllabus links, requirements, or context..." onchange="updateSelectedField('notes', this.value)" class="w-full p-3 text-xs bg-[#0D0F16] border border-[#1E2230] focus:border-indigo-500 focus:outline-none rounded-xl text-slate-200 placeholder-slate-600 leading-relaxed">${escapeHtml(target.notes || '')}</textarea>
+            <label class="block text-[11px] font-medium text-[var(--muted)] mb-1.5">Notes</label>
+            <textarea rows="9" aria-label="Notes" placeholder="Add syllabus links, requirements, or context..." onchange="updateSelectedField('notes', this.value)" class="w-full p-3 text-xs bg-[var(--canvas)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-xl text-[var(--ink)] placeholder-slate-600 leading-relaxed">${escapeHtml(target.notes || '')}</textarea>
           </div>
 
           <!-- Sub-Initiatives Section (shown on Parent Initiatives) -->
-          ${!subId ? `<div class="pt-2 border-t border-[#1E2230]">
+          ${!subId ? `<div class="pt-2 border-t border-[var(--line)]">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
-                <h3 class="text-xs font-semibold text-white">Sub-Initiatives</h3>
-                <span class="text-[11px] font-mono text-slate-400">${doneSubs}/${subs.length}</span>
+                <h3 class="text-xs font-semibold text-[var(--ink)]">Sub-Initiatives</h3>
+                <span class="text-[11px] font-mono text-[var(--muted)]">${doneSubs}/${subs.length}</span>
               </div>
               ${renderProgressRing(doneSubs, subs.length)}
             </div>
 
             <!-- Inline Quick-Add Sub-Initiative Bar -->
-            <form onsubmit="quickAddSubInitiative(event, '${parent.id}')" class="flex flex-col sm:flex-row gap-2 mb-3 p-2.5 rounded-xl bg-[#0D0F16] border border-[#22273A]">
-              <input id="quick-sub-title" type="text" required placeholder="Add assignment, task, or milestone..." class="flex-1 px-2.5 py-1.5 text-xs bg-[#151823] border border-[#23283A] focus:border-indigo-500 focus:outline-none rounded-lg text-white placeholder-slate-500" />
+            <form onsubmit="quickAddSubInitiative(event, ${escapeHtml(JSON.stringify(parent.id))})" class="flex flex-col sm:flex-row gap-2 mb-3 p-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--line)]">
+              <input id="quick-sub-title" type="text" required placeholder="Add assignment, task, or milestone..." class="flex-1 px-2.5 py-1.5 text-xs bg-[var(--raised)] border border-[var(--line)] focus:border-[var(--accent)] focus:outline-none rounded-lg text-[var(--ink)] placeholder-slate-500" />
               <div class="flex items-center gap-1.5">
-                <input id="quick-sub-due" type="date" class="flex-1 sm:flex-none px-2 py-1.5 text-[11px] bg-[#151823] border border-[#23283A] rounded-lg text-slate-300" />
-                <select id="quick-sub-priority" class="px-2 py-1.5 text-[11px] bg-[#151823] border border-[#23283A] rounded-lg text-slate-300">
+                <input id="quick-sub-due" type="date" class="flex-1 sm:flex-none px-2 py-1.5 text-[11px] bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--muted)]" />
+                <select id="quick-sub-priority" class="px-2 py-1.5 text-[11px] bg-[var(--raised)] border border-[var(--line)] rounded-lg text-[var(--muted)]">
                   <option value="Medium">Med</option>
                   <option value="High">High</option>
                   <option value="Urgent">Urgent</option>
@@ -1141,18 +1114,18 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
             <!-- Sub-initiatives List -->
             <div class="space-y-1.5">
-              ${subs.length === 0 ? `<p class="text-xs text-slate-500 py-3 text-center">No sub-initiatives yet. Add homework, tasks, or milestones above.</p>` : subs.map(s => `
-                <div onclick="openDetailDrawer('${parent.id}', '${s.id}')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#151823] hover:bg-[#1B1F2E] border border-[#22273A] cursor-pointer transition">
+              ${subs.length === 0 ? `<p class="text-xs text-[var(--muted)] py-3 text-center">No sub-initiatives yet. Add homework, tasks, or milestones above.</p>` : subs.map(s => `
+                <div onclick="openDetailDrawer(${escapeHtml(JSON.stringify(parent.id))}, ${escapeHtml(JSON.stringify(s.id))})" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--raised)] hover:bg-[var(--hover)] border border-[var(--line)] cursor-pointer transition">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <button onclick="event.stopPropagation(); toggleSubStatus('${parent.id}', '${s.id}')" class="hover:scale-110 transition shrink-0">
+                    <button onclick="event.stopPropagation(); toggleSubStatus(${escapeHtml(JSON.stringify(parent.id))}, ${escapeHtml(JSON.stringify(s.id))})" class="hover:scale-110 transition shrink-0">
                       ${renderStatusIcon(s.status, 'w-4 h-4')}
                     </button>
                     ${renderPriorityIcon(s.priority)}
-                    <span class="text-xs truncate ${s.status === 'Done' ? 'line-through text-slate-500' : 'text-slate-100 font-medium'}">${escapeHtml(s.title)}</span>
+                    <span class="text-xs truncate ${s.status === 'Done' ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)] font-medium'}">${escapeHtml(s.title)}</span>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     ${formatDueBadge(s.dueDate, s.status === 'Done')}
-                    <button onclick="event.stopPropagation(); deleteSubInitiative('${parent.id}', '${s.id}')" class="p-1 text-slate-500 hover:text-rose-400">✕</button>
+                    <button onclick="event.stopPropagation(); deleteSubInitiative(${escapeHtml(JSON.stringify(parent.id))}, ${escapeHtml(JSON.stringify(s.id))})" class="p-1 text-[var(--muted)] hover:text-rose-400">✕</button>
                   </div>
                 </div>
               `).join('')}
@@ -1164,26 +1137,27 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
     // ---------- MUTATIONS ----------
     function setActiveSpace(spaceId) {
-      state.activeSpace = spaceId;
-      renderAll();
+      navigate({ space: spaceId });
     }
 
     function setViewMode(mode) {
       state.viewMode = mode;
+      rememberView();
       const listBtn = document.getElementById('btn-view-list');
       const boardBtn = document.getElementById('btn-view-board');
       if (mode === 'list') {
-        listBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#1E2232] text-white transition';
-        boardBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        listBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--raised)] text-[var(--ink)] transition';
+        boardBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition';
       } else {
-        boardBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#1E2232] text-white transition';
-        listBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        boardBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--raised)] text-[var(--ink)] transition';
+        listBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition';
       }
       renderWorkspace();
     }
 
     function handleSearch(val) {
       state.searchQuery = val;
+      rememberView();
       document.getElementById('search-input').value = val;
       document.getElementById('mobile-search-input').value = val;
       renderWorkspace();
@@ -1191,6 +1165,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
     function handlePriorityFilter(val) {
       state.priorityFilter = val;
+      rememberView();
       renderWorkspace();
     }
 
@@ -1243,7 +1218,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       if (idx === -1) return;
       const [sub] = parent.subInitiatives.splice(idx, 1);
       const newInit = {
-        id: 'init-' + Date.now(),
+        id: 'init-' + crypto.randomUUID(),
         code: generateCode(parent.space),
         title: sub.title,
         space: parent.space,
@@ -1268,7 +1243,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const target = subId ? (parent.subInitiatives || []).find(s => s.id === subId) : parent;
       if (!target) return;
       target[field] = value;
-      saveData();
+      saveData(true, false);
     }
 
     function deleteCurrentItem() {
@@ -1296,7 +1271,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
       if (!Array.isArray(parent.subInitiatives)) parent.subInitiatives = [];
       parent.subInitiatives.push({
-        id: 'sub-' + Date.now(),
+        id: 'sub-' + crypto.randomUUID(),
         code: generateCode(parent.space, parent.code, parent.subInitiatives.length),
         title,
         status: 'Backlog',
@@ -1311,7 +1286,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
     }
 
     // ---------- CREATE MODAL ----------
-    function openCreateModal(parentId = null, defaultStatus = 'In Progress') {
+    function openCreateModal(parentId = null, defaultStatus = preferences.capture) {
       state.createParentId = parentId;
       const modal = document.getElementById('create-modal');
       const titleEl = document.getElementById('create-modal-title');
@@ -1319,14 +1294,17 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const spaceWrapper = document.getElementById('create-space-wrapper');
       const spaceSelect = document.getElementById('create-space');
 
+      const captureSpace = state.activeSpace === 'all' ? preferences.captureSpace : state.activeSpace;
       spaceSelect.innerHTML = state.data.spaces.map(sp =>
-        `<option value="${escapeHtml(sp.id)}" ${state.activeSpace === sp.id ? 'selected' : ''}>${escapeHtml(sp.name)}</option>`
+        `<option value="${escapeHtml(sp.id)}" ${captureSpace === sp.id ? 'selected' : ''}>${escapeHtml(sp.name)}</option>`
       ).join('');
 
       document.getElementById('create-title').value = '';
       document.getElementById('create-status').value = defaultStatus;
       document.getElementById('create-priority').value = 'Medium';
-      document.getElementById('create-due').value = '';
+      document.getElementById('create-due').value = state.today && !parentId ? offsetDate(0) : '';
+      document.getElementById('create-options').open = false;
+      document.getElementById('create-summary').textContent = parentId ? defaultStatus : [spaceSelect.selectedOptions[0]?.textContent, defaultStatus, state.today ? 'Due today' : ''].filter(Boolean).join(' · ');
       document.getElementById('create-notes').value = '';
 
       if (parentId) {
@@ -1366,7 +1344,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
         if (parent) {
           if (!Array.isArray(parent.subInitiatives)) parent.subInitiatives = [];
           parent.subInitiatives.push({
-            id: 'sub-' + Date.now(),
+            id: 'sub-' + crypto.randomUUID(),
             code: generateCode(parent.space, parent.code, parent.subInitiatives.length),
             title,
             status,
@@ -1379,7 +1357,7 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       } else {
         const space = document.getElementById('create-space').value;
         state.data.initiatives.unshift({
-          id: 'init-' + Date.now(),
+          id: 'init-' + crypto.randomUUID(),
           code: generateCode(space),
           title,
           space,
@@ -1398,8 +1376,13 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
     }
 
     // ---------- NEW SPACE MODAL ----------
-    function openNewSpaceModal() {
-      document.getElementById('new-space-name').value = '';
+    let editingSpace = null;
+    function openNewSpaceModal(edit = false) {
+      editingSpace = edit ? state.data.spaces.find(sp => sp.id === state.activeSpace) : null;
+      document.getElementById('space-heading').textContent = editingSpace ? 'Edit space' : 'New space';
+      document.getElementById('save-space').textContent = editingSpace ? 'Save changes' : 'Add space';
+      document.getElementById('new-space-name').value = editingSpace?.name || '';
+      document.getElementById('new-space-color').value = editingSpace?.color || 'indigo';
       const m = document.getElementById('space-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1417,16 +1400,20 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       const name = document.getElementById('new-space-name').value.trim();
       const color = document.getElementById('new-space-color').value;
       if (!name) return;
-      if (!state.data.spaces.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-        state.data.spaces.push({
-          id: name,
-          name,
-          color,
-          prefix: name.replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'SPC'
-        });
-        saveData();
-        showToast(`Space "${name}" added`);
+      const existing = editingSpace && state.data.spaces.find(space => space.id === editingSpace.id);
+      if (state.data.spaces.some(space => space.id !== existing?.id && space.name.toLowerCase() === name.toLowerCase())) {
+        showToast('A space with that name already exists');
+        return;
       }
+      if (existing) {
+        Object.assign(existing, { name, color });
+      } else {
+        const id = 'space-' + crypto.randomUUID();
+        state.data.spaces.push({ id, name, color, prefix: name.replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'SPC' });
+        setActiveSpace(id);
+      }
+      saveData();
+      showToast(existing ? 'Space updated' : 'Space added');
       closeNewSpaceModal();
     }
 
@@ -1442,246 +1429,381 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       m.classList.remove('flex');
     }
 
+    // ---------- VIEWS AND PREFERENCES ----------
+    function readStored(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+    }
+
+    function viewSettings() {
+      return { space: state.activeSpace, today: state.today, mode: state.viewMode, query: state.searchQuery, priority: state.priorityFilter };
+    }
+
+    function rememberView() {
+      preferences.last = { ...viewSettings(), id: state.selectedView?.id };
+      localStorage.setItem(preferencesKey, JSON.stringify(preferences));
+    }
+
+    function applyPreferences() {
+      const root = document.documentElement;
+      const dark = preferences.theme === 'dark' || (preferences.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      root.classList.toggle('dark', dark);
+      root.dataset.density = preferences.density;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#18191e' : '#f5f4f1';
+    }
+
+    function changePreference(name, value) {
+      preferences[name] = value;
+      rememberView();
+      applyPreferences();
+    }
+
+    function openPreferences() {
+      document.getElementById('pref-captureSpace').replaceChildren(
+        new Option('First space', ''),
+        ...state.data.spaces.map(space => new Option(space.name, space.id))
+      );
+      for (const name of ['theme', 'density', 'home', 'capture', 'captureSpace']) {
+        document.getElementById('pref-' + name).value = preferences[name];
+      }
+      renderSavedViews();
+      document.getElementById('preferences').showModal();
+    }
+
+    function navigate(view = {}, selected = null) {
+      closeDetailDrawer();
+      state.today = !!view.today;
+      state.activeSpace = state.data.spaces.some(space => space.id === view.space) ? view.space : 'all';
+      state.selectedView = selected;
+      state.searchQuery = view.query || '';
+      state.priorityFilter = view.priority || 'all';
+      document.getElementById('search-input').value = state.searchQuery;
+      document.getElementById('mobile-search-input').value = state.searchQuery;
+      document.getElementById('priority-filter').value = state.priorityFilter;
+      setViewMode(view.mode || state.viewMode);
+      renderAll();
+    }
+
+    function openToday() {
+      navigate({ today: true });
+    }
+
+    function saveCurrentView(event) {
+      event.preventDefault();
+      const input = document.getElementById('view-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (preferences.views.some(view => view.name.toLowerCase() === name.toLowerCase())) {
+        showToast('A view with that name already exists');
+        return;
+      }
+      const view = { ...viewSettings(), id: crypto.randomUUID(), name };
+      preferences.views.push(view);
+      input.value = '';
+      navigate(view, view);
+      showToast('View saved');
+    }
+
+    function renderSavedViews() {
+      const wrap = document.getElementById('saved-views-wrap');
+      wrap.hidden = !preferences.views.length;
+      for (const id of ['saved-views-list', 'mobile-saved-views', 'manage-views']) {
+        const node = document.getElementById(id);
+        node.replaceChildren(...preferences.views.map(view => {
+          const button = document.createElement('button');
+          button.className = id === 'manage-views' ? 'quiet-button' : 'orbit-nav-link';
+          button.type = 'button';
+          button.textContent = id === 'manage-views' ? 'Remove ' + view.name : view.name;
+          button.toggleAttribute('data-active', view.id === state.selectedView?.id);
+          button.onclick = () => {
+            if (id === 'manage-views') {
+              preferences.views = preferences.views.filter(candidate => candidate.id !== view.id);
+              if (state.selectedView?.id === view.id) state.selectedView = null;
+              rememberView();
+              renderAll();
+            } else {
+              navigate(view, view);
+              closeMobileSpacesSheet();
+            }
+          };
+          return button;
+        }));
+      }
+    }
+
+    function todayItems() {
+      const today = offsetDate(0);
+      const query = state.today ? state.searchQuery.trim().toLowerCase() : '';
+      const priority = state.today ? state.priorityFilter : 'all';
+      return state.data.initiatives.flatMap(parent =>
+        [parent, ...(parent.subInitiatives || [])].filter(item =>
+          item.status !== 'Done' && item.dueDate && item.dueDate <= today &&
+          (priority === 'all' || item.priority === priority) &&
+          (!query || [item.title, item.notes, item.code, parent.title].some(value => value?.toLowerCase().includes(query)))
+        ).map(item => ({ item, parent, isSub: item !== parent }))
+      ).sort((a, b) => a.item.dueDate.localeCompare(b.item.dueDate) || PRIORITIES.indexOf(a.item.priority) - PRIORITIES.indexOf(b.item.priority));
+    }
+
+    function renderToday(container, records) {
+      const today = offsetDate(0);
+      const queried = state.searchQuery.trim() || state.priorityFilter !== 'all';
+      const header = '<div class="today-date">' + escapeHtml(new Intl.DateTimeFormat(undefined, { dateStyle: 'full' }).format(new Date())) + '</div>';
+      const dueItems = new Set(records.map(record => record.item.id));
+      const active = queried ? [] : state.data.initiatives.filter(item =>
+        item.status === 'In Progress' && !dueItems.has(item.id)
+      ).sort((a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority)).slice(0, 5)
+        .map(item => ({ item, parent: item, isSub: false }));
+
+      function section(label, rows) {
+        if (!rows.length) return '';
+        return '<section class="today-section"><h2>' + label + '</h2>' + rows.map(({ item, parent, isSub }) =>
+          `<button class="today-row" data-parent="${escapeHtml(parent.id)}" data-sub="${isSub ? escapeHtml(item.id) : ''}" onclick="openDetailDrawer(this.dataset.parent, this.dataset.sub || null)">
+            ${renderStatusIcon(item.status)}<span class="today-row-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(isSub ? parent.title : getSpaceObj(parent.space).name)}</small></span>
+            ${formatDueBadge(item.dueDate, false)}
+          </button>`
+        ).join('') + '</section>';
+      }
+
+      const due = section('Overdue', records.filter(({ item }) => item.dueDate < today)) +
+        section('Due today', records.filter(({ item }) => item.dueDate === today));
+      const empty = '<div class="today-empty"><h2>' + (queried ? 'No matching deadlines' : 'Nothing due today') + '</h2></div>';
+      container.innerHTML = header + (due || empty) + section('In progress', active);
+    }
+
     // ---------- SUPABASE CLOUD SYNC ----------
+    const baselineKey = 'orbit_sync_baseline_v1';
+    const backupKey = 'orbit_previous_workspace_v1';
+    const conflictBackupKey = 'orbit_sync_conflict_backup_v1';
+    let connection = null;
+    let syncRun = null;
+    let syncConflict = null;
+    let syncRequested = false;
+
     function getSyncConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || 'null');
-      } catch { return null; }
+      return readStored(SYNC_CONFIG_KEY);
     }
 
     function setSyncUI(status, message = '') {
       syncStatus = status;
-      const dot = document.getElementById('sync-dot');
-      const label = document.getElementById('sync-label');
-      const mobDot = document.getElementById('mob-sync-dot');
-      const mobLabel = document.getElementById('mob-sync-label');
-      const modalStatus = document.getElementById('sync-modal-status');
-      const errBanner = document.getElementById('sync-error-banner');
-
-      if (status === 'synced') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-        label.textContent = 'Synced';
-        mobDot.className = 'w-2 h-2 rounded-full bg-emerald-400 absolute -top-0.5 -right-1 border border-[#0E1017]';
-        mobLabel.textContent = 'Synced';
-        modalStatus.textContent = 'Connected';
-        modalStatus.className = 'text-xs text-emerald-400 font-medium';
-        errBanner.classList.add('hidden');
-      } else if (status === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-        label.textContent = 'Syncing...';
-        modalStatus.textContent = 'Syncing...';
-      } else if (status === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
-        label.textContent = 'Sync Error';
-        mobDot.className = 'w-2 h-2 rounded-full bg-rose-500 absolute -top-0.5 -right-1 border border-[#0E1017]';
-        modalStatus.textContent = 'Error';
-        modalStatus.className = 'text-xs text-rose-400 font-medium';
-        if (message) {
-          errBanner.textContent = message;
-          errBanner.classList.remove('hidden');
-        }
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
-        label.textContent = 'Local Only';
-        mobDot.className = 'w-2 h-2 rounded-full bg-slate-500 absolute -top-0.5 -right-1 border border-[#0E1017]';
-        mobLabel.textContent = 'Sync';
-        modalStatus.textContent = 'Local Only';
-        errBanner.classList.add('hidden');
-      }
-    }
-
-    async function hashPassphrase(passphrase) {
-      const enc = new TextEncoder().encode(passphrase.trim());
-      const buf = await crypto.subtle.digest('SHA-256', enc);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const labels = { local: 'On this device', synced: 'Synced', syncing: 'Syncing…', error: 'Sync needs attention' };
+      document.getElementById('sync-label').textContent = labels[status];
+      document.getElementById('mob-sync-label').textContent = status === 'error' ? 'Sync issue' : 'Sync';
+      document.getElementById('sync-modal-status').textContent = labels[status];
+      for (const id of ['sync-dot', 'mob-sync-dot']) document.getElementById(id).dataset.sync = status;
+      const banner = document.getElementById('sync-error-banner');
+      banner.textContent = message;
+      banner.classList.toggle('hidden', !message);
+      document.getElementById('connected-controls').hidden = !connection;
+      document.getElementById('pair-form').hidden = !!connection;
+      document.getElementById('sync-conflict').hidden = !syncConflict;
+      document.getElementById('previous-workspace').hidden = !localStorage.getItem(backupKey);
+      document.getElementById('conflict-backup').hidden = !localStorage.getItem(conflictBackupKey);
     }
 
     function openSyncModal() {
-      const cfg = getSyncConfig() || {};
-      document.getElementById('sync-url-input').value = cfg.url || '';
-      document.getElementById('sync-key-input').value = cfg.key || '';
-      document.getElementById('sync-pass-input').value = cfg.passphrase || '';
-      const m = document.getElementById('sync-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      const config = getSyncConfig() || {};
+      for (const [field, value] of [['url', config.url], ['key', config.key], ['pass', config.passphrase]]) {
+        document.getElementById('sync-' + field + '-input').value = value || '';
+      }
+      document.getElementById('pair-input').value = '';
+      document.getElementById('advanced-sync').open = false;
+      document.getElementById('sync-modal').showModal();
     }
 
     function closeSyncModal() {
-      const m = document.getElementById('sync-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      document.getElementById('sync-modal').close();
+      for (const id of ['pair-input', 'sync-key-input', 'sync-pass-input']) document.getElementById(id).value = '';
     }
 
-    function copySetupSQL() {
-      const text = document.getElementById('setup-sql-code').textContent;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      const btn = document.getElementById('copy-sql-btn');
-      btn.innerHTML = '<span class="text-emerald-400">Copied ✓</span>';
-      setTimeout(() => { btn.innerHTML = '<span>Copy SQL</span>'; }, 2000);
+    function downloadWorkspace(data, name) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    async function initSupabaseConnection(cfg, initialPull = true) {
-      if (!cfg || !cfg.url || !cfg.key || !cfg.passphrase) {
-        supabaseClient = null;
-        setSyncUI('local');
-        return;
-      }
+    function downloadPreviousWorkspace(conflict = false) {
+      const data = readStored(conflict ? conflictBackupKey : backupKey);
+      if (data) downloadWorkspace(data, conflict ? 'orbit-sync-conflict' : 'orbit-previous-workspace');
+    }
 
+    async function copyConnectionKey() {
       try {
-        setSyncUI('syncing');
-        const workspaceId = await hashPassphrase(cfg.passphrase);
-        supabaseClient = window.supabase.createClient(cfg.url.trim(), cfg.key.trim());
-        supabaseClient._orbitWorkspaceId = workspaceId;
+        await navigator.clipboard.writeText(orbitSync.encodeKey(connection.config));
+        document.getElementById('sync-modal-status').textContent = 'Connection key copied. Keep it private.';
+      } catch {
+        setSyncUI(syncStatus, 'Orbit could not copy the key. Check clipboard permission.');
+      }
+    }
 
-        if (realtimeChannel) {
-          supabaseClient.removeChannel(realtimeChannel);
+    function workspaceQuery(session) {
+      return session.client.from('orbit_workspaces');
+    }
+
+    async function readRemote(session) {
+      const { data, error } = await workspaceQuery(session).select('data,updated_at').eq('id', session.id).maybeSingle();
+      if (error) throw new Error('Orbit could not read the cloud workspace. Check your connection and Supabase settings.');
+      if (!data) return null;
+      return { data: orbitSync.normalize(data.data), version: data.updated_at };
+    }
+
+    function setBaseline(session, remote) {
+      session.baseline = structuredClone(remote.data);
+      localStorage.setItem(baselineKey, JSON.stringify({ workspace: session.workspace, data: remote.data }));
+    }
+
+    function keepPrevious(data, key = backupKey) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function applyWorkspace(data) {
+      if (orbitSync.equal(data, state.data)) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      state.data = data;
+      if (state.activeSpace !== 'all' && !data.spaces.some(space => space.id === state.activeSpace)) state.activeSpace = 'all';
+      renderAfterSync();
+    }
+
+    async function connectDevice(config, { existingOnly = false, startup = false } = {}) {
+      if (connectDevice.busy) return;
+      connectDevice.busy = true;
+      setSyncUI('syncing');
+      try {
+        config = orbitSync.normalizeConfig(config);
+        if (syncRun) await syncRun;
+        const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(config.passphrase));
+        const id = Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('');
+        const client = window.supabase.createClient(config.url, config.key, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
+        const session = { config, client, id, workspace: config.url + '/' + id, baseline: null };
+        let remote = await readRemote(session);
+        if (!remote) {
+          if (existingOnly || startup) throw new Error('No cloud workspace was found. Check the settings on a connected device.');
+          const { data, error } = await workspaceQuery(session).insert({
+            id, data: state.data, updated_at: new Date().toISOString()
+          }).select('data,updated_at').single();
+          if (error) throw new Error('Orbit could not create a workspace. Check your Supabase setup.');
+          remote = { data: orbitSync.normalize(data.data), version: data.updated_at };
         }
-
-        realtimeChannel = supabaseClient
-          .channel('orbit-sync-' + workspaceId.slice(0, 12))
-          .on('postgres_changes', {
-            event: '*',
-            schema: 'public',
-            table: 'orbit_workspaces',
-            filter: `id=eq.${workspaceId}`
-          }, payload => {
-            if (payload.new && payload.new.data) {
-              const remote = payload.new.data;
-              if (!remote.updatedAt || remote.updatedAt > (state.data.updatedAt || 0)) {
-                state.data = remote;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
-                renderAll();
-              }
-            }
-          })
-          .subscribe();
-
-        if (initialPull) {
-          await pullFromSupabase(true);
+        const saved = readStored(baselineKey);
+        if (saved?.workspace === session.workspace) {
+          session.baseline = orbitSync.normalize(saved.data);
         } else {
-          setSyncUI('synced');
+          if (!orbitSync.equal(remote.data, state.data) && (getSyncConfig() || !orbitSync.equal(state.data, DEFAULT_DATA))) keepPrevious(state.data);
+          setBaseline(session, remote);
+          applyWorkspace(remote.data);
         }
-      } catch (err) {
-        console.error(err);
-        setSyncUI('error', err.message || 'Connection failed');
-      }
-    }
-
-    async function pullFromSupabase(pushIfMissing = false) {
-      if (!supabaseClient) return;
-      setSyncUI('syncing');
-      const id = supabaseClient._orbitWorkspaceId;
-      const { data, error } = await supabaseClient
-        .from('orbit_workspaces')
-        .select('data')
-        .eq('id', id)
-        .maybeSingle();
-
-      if (error) {
-        setSyncUI('error', error.message);
-        return false;
-      }
-
-      if (data && data.data) {
-        state.data = data.data;
-        if (Array.isArray(state.data.initiatives)) {
-          state.data.initiatives.forEach(i => { if (!Array.isArray(i.subInitiatives)) i.subInitiatives = []; });
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(config));
+        if (realtimeChannel && connection) void connection.client.removeChannel(realtimeChannel);
+        connection = session;
+        syncConflict = null;
+        realtimeChannel = client.channel('orbit-sync-' + id.slice(0, 12)).on('postgres_changes', {
+          event: '*', schema: 'public', table: 'orbit_workspaces', filter: 'id=eq.' + id
+        }, () => {
+          if (connection === session && !syncConflict) void syncWorkspace();
+        }).subscribe();
+        await syncWorkspace();
+        if (!startup && syncStatus === 'synced') {
+          closeSyncModal();
+          showToast('Device connected');
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
-        renderAll();
-        setSyncUI('synced');
-        return true;
-      } else if (pushIfMissing) {
-        return await pushToSupabase();
+      } catch (error) {
+        setSyncUI('error', error.message || 'Orbit could not connect.');
+      } finally {
+        connectDevice.busy = false;
       }
-      setSyncUI('synced');
-      return true;
     }
 
-    async function pushToSupabase() {
-      if (!supabaseClient) return;
-      setSyncUI('syncing');
-      const id = supabaseClient._orbitWorkspaceId;
-      const { error } = await supabaseClient
-        .from('orbit_workspaces')
-        .upsert({
-          id,
-          data: state.data,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'id' });
+    async function saveAndConnectSync(event) {
+      event.preventDefault();
+      await connectDevice({
+        url: document.getElementById('sync-url-input').value,
+        key: document.getElementById('sync-key-input').value,
+        passphrase: document.getElementById('sync-pass-input').value
+      });
+    }
 
-      if (error) {
+    async function connectWithKey(event) {
+      event.preventDefault();
+      try {
+        const config = orbitSync.decodeKey(document.getElementById('pair-input').value);
+        await connectDevice(config, { existingOnly: true });
+      } catch (error) {
         setSyncUI('error', error.message);
-        return false;
-      }
-      setSyncUI('synced');
-      return true;
-    }
-
-    async function saveAndConnectSync() {
-      const url = document.getElementById('sync-url-input').value.trim();
-      const key = document.getElementById('sync-key-input').value.trim();
-      const passphrase = document.getElementById('sync-pass-input').value.trim();
-
-      if (!url && !key && !passphrase) {
-        localStorage.removeItem(SYNC_CONFIG_KEY);
-        supabaseClient = null;
-        setSyncUI('local');
-        closeSyncModal();
-        showToast('Switched to Local Only mode');
-        return;
-      }
-
-      if (!url || !key || !passphrase) {
-        setSyncUI('error', 'Please fill in all 3 fields (URL, Anon Key, and Passphrase).');
-        return;
-      }
-
-      const cfg = { url, key, passphrase };
-      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
-      await initSupabaseConnection(cfg, true);
-      if (syncStatus === 'synced') {
-        closeSyncModal();
-        showToast('Cloud Sync connected');
       }
     }
 
-    async function forcePull() {
-      const url = document.getElementById('sync-url-input').value.trim();
-      const key = document.getElementById('sync-key-input').value.trim();
-      const passphrase = document.getElementById('sync-pass-input').value.trim();
-      if (!url || !key || !passphrase) return setSyncUI('error', 'Enter credentials first.');
-      const cfg = { url, key, passphrase };
-      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
-      await initSupabaseConnection(cfg, false);
-      const ok = await pullFromSupabase(false);
-      if (ok) showToast('Pulled latest from cloud');
-    }
-
-    async function forcePush() {
-      const url = document.getElementById('sync-url-input').value.trim();
-      const key = document.getElementById('sync-key-input').value.trim();
-      const passphrase = document.getElementById('sync-pass-input').value.trim();
-      if (!url || !key || !passphrase) return setSyncUI('error', 'Enter credentials first.');
-      const cfg = { url, key, passphrase };
-      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
-      await initSupabaseConnection(cfg, false);
-      const ok = await pushToSupabase();
-      if (ok) showToast('Pushed workspace to cloud');
+    async function syncWorkspace(preference) {
+      if (!connection || (syncConflict && !preference)) return;
+      if (syncRun) {
+        syncRequested = true;
+        return syncRun;
+      }
+      clearTimeout(syncTimer);
+      const session = connection;
+      let runAgain = false;
+      setSyncUI('syncing');
+      syncRun = (async () => {
+        try {
+          for (let tries = 0; tries < 4; tries++) {
+            const remote = await readRemote(session);
+            if (!remote) throw new Error('Orbit could not find the cloud copy. Your edits are still on this device.');
+            const local = structuredClone(state.data);
+            const { data, conflicts } = orbitSync.mergeWorkspace(session.baseline, local, remote.data, preference);
+            if (conflicts.length && (!preference || syncConflict?.version !== remote.version)) {
+              syncConflict = remote;
+              setSyncUI('error', 'Two devices changed the same item. Choose which version to keep for the overlapping edits.');
+              return;
+            }
+            if (conflicts.length) keepPrevious(preference === 'remote' ? local : remote.data, conflictBackupKey);
+            let committed = remote;
+            const { updatedAt, ...remoteContent } = remote.data;
+            if (!orbitSync.equal(data, remoteContent)) {
+                const now = Math.max(Date.now(), Number(remote.data.updatedAt || 0) + 1, (Date.parse(remote.version) || 0) + 1);
+                const payload = { data: { ...data, updatedAt: now }, updated_at: new Date(now).toISOString() };
+                const row = workspaceQuery(session).update(payload).eq('id', session.id);
+                const { data: written, error } = await (remote.version == null ? row.is('updated_at', null) : row.eq('updated_at', remote.version))
+                  .select('data,updated_at').maybeSingle();
+                if (error) throw new Error('Orbit could not save to the cloud. Your edits are still on this device.');
+                if (!written) continue;
+                committed = { data: orbitSync.normalize(written.data), version: written.updated_at };
+            }
+            setBaseline(session, committed);
+            syncConflict = null;
+            runAgain = !orbitSync.equal(local, state.data);
+            const current = runAgain ? orbitSync.mergeWorkspace(local, state.data, committed.data).data : committed.data;
+            applyWorkspace({ ...current, updatedAt: committed.data.updatedAt });
+            setSyncUI(runAgain ? 'syncing' : 'synced');
+            return;
+          }
+          throw new Error('The workspace changed during sync. Select Sync now to retry.');
+        } catch (error) {
+          setSyncUI('error', error.message || 'Sync failed. Your edits are still on this device.');
+        }
+      })();
+      try { await syncRun; } finally {
+        syncRun = null;
+        const queued = syncRequested;
+        syncRequested = false;
+        if ((runAgain || queued) && !syncConflict) void syncWorkspace();
+      }
     }
 
     async function manualSyncNow() {
-      if (!supabaseClient) return openSyncModal();
-      const icon = document.getElementById('sync-refresh-icon');
-      icon.classList.add('animate-spin');
-      await pullFromSupabase(true);
-      setTimeout(() => icon.classList.remove('animate-spin'), 400);
-      if (syncStatus === 'synced') showToast('Workspace synced');
+      if (!connection) {
+        const config = getSyncConfig();
+        if (config) return connectDevice(config, { startup: true });
+        if (!document.getElementById('sync-modal').open) openSyncModal();
+        return;
+      }
+      await syncWorkspace();
+      if (syncStatus === 'synced') {
+        if (document.getElementById('sync-modal').open) document.getElementById('sync-modal-status').textContent = 'Synced just now';
+        else showToast('Workspace synced');
+      }
     }
 
     function showToast(msg) {
@@ -1699,8 +1821,12 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        document.getElementById('search-input').focus();
-      } else if (!isInput && e.key.toLowerCase() === 'c') {
+        if (!document.querySelector('dialog[open]')) {
+          const search = document.getElementById(matchMedia('(min-width: 640px)').matches ? 'search-input' : 'mobile-search-input');
+          search.focus();
+          search.select();
+        }
+      } else if (!isInput && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !document.querySelector('dialog[open]') && e.key.toLowerCase() === 'c') {
         e.preventDefault();
         openCreateModal();
       } else if (e.key === 'Escape') {
@@ -1711,23 +1837,32 @@ alter publication supabase_realtime add table orbit_workspaces;</pre>
       }
     });
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      renderAll();
-
-      // Support optional ?url=...&key=...&pass=... auto-connect bookmark parameters
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('url') && params.get('key') && params.get('pass')) {
-        const cfg = { url: params.get('url'), key: params.get('key'), passphrase: params.get('pass') };
-        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
-        window.history.replaceState({}, document.title, window.location.pathname);
-        await initSupabaseConnection(cfg, true);
-        return;
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPreferences();
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPreferences);
+      const previous = preferences.last;
+      if (preferences.home === 'last' && previous) {
+        navigate(previous, preferences.views.find(view => view.id === previous.id));
+      } else if (preferences.home === 'all') {
+        setActiveSpace('all');
+      } else {
+        openToday();
       }
 
-      const savedCfg = getSyncConfig();
-      if (savedCfg) {
-        await initSupabaseConnection(savedCfg, true);
+      // Clean old share URLs without using their credentials.
+      const url = new URL(window.location.href);
+      if (['url', 'key', 'pass'].some(key => url.searchParams.has(key))) {
+        for (const key of ['url', 'key', 'pass']) url.searchParams.delete(key);
+        history.replaceState({}, document.title, url);
       }
+
+      setSyncUI('local');
+      const saved = getSyncConfig();
+      if (saved) void connectDevice(saved, { startup: true });
+      window.addEventListener('online', () => { if (connection || getSyncConfig()) void manualSyncNow(); });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && connection) void syncWorkspace();
+      });
     });
   </script>
 </body>
