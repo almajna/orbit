@@ -163,3 +163,88 @@ body #desktop-sidebar { background: var(--sidebar); border-color: var(--line); w
 body > nav button[aria-label="New Initiative"] > div { background: var(--accent); color: var(--canvas); box-shadow: none; }
 #mob-nav-all { color: var(--muted); }
 #mob-nav-all[data-active] { color: var(--accent); }
+
+/* Dark workspace */
+:root[data-theme="dark"] {
+  --canvas: #111214;
+  --sidebar: #0b0c0e;
+  --surface: #161719;
+  --raised: #1c1d20;
+  --hover: #242529;
+  --line: #292a2e;
+  --ink: #eeeeef;
+  --muted: #a6a7ad;
+  --faint: #85868e;
+  --accent: #b7afff;
+  --accent-hover: #cbc5ff;
+  --accent-soft: #282733;
+}
+:root[data-theme="dark"] #workspace-content .orbit-list-group {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin-bottom: 1.15rem;
+}
+:root[data-theme="dark"] #workspace-content .orbit-group-header {
+  border: 0;
+  border-radius: .48rem;
+  background: var(--raised);
+}
+:root[data-theme="dark"] #workspace-content .orbit-row {
+  min-height: 2.85rem;
+  border-radius: .4rem;
+}
+:root[data-theme="dark"] #workspace-content .orbit-list-group > .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: transparent;
+}
+:root[data-theme="dark"] #workspace-content .orbit-row button[title="Add Sub-initiative"] {
+  border-color: var(--line);
+  color: var(--muted);
+  background: transparent;
+}
+:root[data-theme="dark"] #desktop-sidebar > div:nth-child(2) > button {
+  background: transparent;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .today-row { border-color: #25262a; }
+:root[data-theme="dark"] .today-section h2 {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--raised);
+  padding: .52rem .7rem;
+  border-radius: .45rem;
+}
+@media (min-width: 768px) {
+  :root[data-theme="dark"] body > main {
+    margin: .55rem .55rem .55rem 0;
+    height: calc(100dvh - 1.1rem);
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+  }
+}
+
+.description-toggle {
+  color: var(--muted);
+  font-size: .69rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  padding: .25rem .5rem;
+  white-space: nowrap;
+}
+.description-toggle:hover { color: var(--ink); background: var(--hover); }
+.initiative-description {
+  margin: .15rem .75rem .75rem 3.5rem;
+  padding: .9rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0 .4rem .4rem 0;
+}
+.initiative-description-heading { color: var(--muted); font-size: .7rem; font-weight: 650; margin-bottom: .5rem; }
+.initiative-description-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.65; user-select: text; }
+.initiative-description button { color: var(--accent); font-size: .72rem; margin-top: .8rem; }
+@media (max-width: 639px) {
+  .initiative-description { margin-left: .75rem; }
+  .description-toggle { font-size: 0; padding: .35rem; }
+  .description-toggle::after { content: 'Details'; font-size: .68rem; }
+}
