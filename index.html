@@ -576,6 +576,7 @@
       collapsedGroups: {},
       selectedItem: null,
       createParentId: null,
+      expandedDescriptions: new Set(),
     };
 
     let realtimeChannel = null;
@@ -925,6 +926,7 @@
 
           <!-- Right metadata & + Sub button -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            ${item.notes ? `<button onclick="event.stopPropagation(); toggleDescription(this.dataset.id)" data-id="${escapeHtml(item.id)}" aria-expanded="${state.expandedDescriptions.has(item.id)}" class="description-toggle">${state.expandedDescriptions.has(item.id) ? 'Hide description' : 'Description'}</button>` : ''}
             <button onclick="event.stopPropagation(); openCreateModal(${escapeHtml(JSON.stringify(item.id))})" title="Add Sub-initiative" class="md:opacity-0 md:group-hover/row:opacity-100 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-[11px] font-medium text-indigo-300 transition shrink-0">
               <span>+ Sub</span>
             </button>
@@ -941,6 +943,7 @@
             </div>
           </div>
         </div>
+        ${state.expandedDescriptions.has(item.id) && item.notes ? `<div class="initiative-description"><div class="initiative-description-heading">Description</div><div class="initiative-description-text">${escapeHtml(item.notes)}</div><button type="button" data-id="${escapeHtml(item.id)}" onclick="openDetailDrawer(this.dataset.id)">Edit description</button></div>` : ''}
         ${subRowsHtml}
       </div>`;
     }
@@ -1167,6 +1170,14 @@
       state.priorityFilter = val;
       rememberView();
       renderWorkspace();
+    }
+
+    function toggleDescription(id) {
+      if (state.expandedDescriptions.has(id)) state.expandedDescriptions.delete(id);
+      else state.expandedDescriptions.add(id);
+      renderWorkspace();
+      const button = Array.from(document.querySelectorAll('.description-toggle')).find(element => element.dataset.id === id);
+      button?.focus();
     }
 
     function toggleGroupCollapse(status) {
